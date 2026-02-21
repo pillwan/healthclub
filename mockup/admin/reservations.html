@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>예약/신청 관리 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body{background:var(--gray-light);}
+    aside{width:220px;min-height:100vh;background:var(--dark);position:fixed;top:0;left:0;}
+    .aside-logo{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+    .aside-logo .logo{font-size:1.1rem;}
+    .aside-logo p{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:4px;}
+    .aside-nav{padding:10px;}
+    .aside-nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:4px;transition:all 0.2s;}
+    .aside-nav a:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+    .aside-nav a.active{background:rgba(232,64,28,0.18);color:var(--primary);}
+    .aside-bottom{position:absolute;bottom:20px;left:0;right:0;padding:0 10px;}
+    .aside-bottom a{display:block;padding:10px 14px;color:rgba(255,255,255,0.4);font-size:0.82rem;}
+    .main{margin-left:220px;padding:32px;}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+    .topbar h1{font-size:1.5rem;font-weight:800;color:var(--dark);}
+    .topbar-right{display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--gray-dark);}
+    .topbar-right a{color:var(--primary);}
+    .section-card{background:var(--white);border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+    .toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+    .filter-tab{padding:7px 16px;border-radius:50px;border:1.5px solid var(--gray);background:var(--white);font-size:0.82rem;font-weight:600;cursor:pointer;color:var(--gray-dark);}
+    .filter-tab.active{background:var(--primary);border-color:var(--primary);color:var(--white);}
+    .badge-wait{background:#fff3cd;color:#856404;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-done{background:#d1e7dd;color:#0a3622;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-cancel{background:#f8d7da;color:#842029;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .btn-xs{padding:5px 12px;font-size:0.78rem;border-radius:6px;border:none;cursor:pointer;}
+    .btn-approve{background:#d1e7dd;color:#0a3622;}
+    .btn-cancel{background:#fce4ec;color:#c62828;}
+    tr.waiting{background:#fffbf0;}
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-logo"><div class="logo">POWER<span>GYM</span></div><p>관리자 시스템</p></div>
+    <nav class="aside-nav">
+      <a href="dashboard.html">📊 대시보드</a>
+      <a href="members.html">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html">📋 프로그램 관리</a>
+      <a href="reservations.html" class="active">📅 예약/신청 관리</a>
+      <a href="payments.html">💳 결제 관리</a>
+      <a href="board.html">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom"><a href="../index.html">← 홈페이지로</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1>예약/신청 관리</h1>
+      <div class="topbar-right"><span>관리자: 홍길동</span><a href="../login.html">로그아웃</a></div>
+    </div>
+    <div class="toolbar">
+      <button class="filter-tab active">전체 (38)</button>
+      <button class="filter-tab">승인대기 (5)</button>
+      <button class="filter-tab">승인완료 (28)</button>
+      <button class="filter-tab">취소 (5)</button>
+      <div style="margin-left:auto;display:flex;gap:8px;">
+        <select style="padding:8px 14px;border:1.5px solid var(--gray);border-radius:8px;font-size:0.85rem;">
+          <option>이번달</option><option>이번주</option><option>전체</option>
+        </select>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="table-wrap" style="box-shadow:none;">
+        <table>
+          <thead><tr><th>No</th><th>신청일</th><th>회원명</th><th>프로그램</th><th>트레이너</th><th>희망일정</th><th>상태</th><th>처리</th></tr></thead>
+          <tbody>
+            <tr class="waiting"><td>38</td><td>02.22</td><td>김영수</td><td>1:1 퍼스널 트레이닝</td><td>김민준</td><td>02.25 (화) 10:00</td><td><span class="badge-wait">승인대기</span></td><td><button class="btn-xs btn-approve">승인</button> <button class="btn-xs btn-cancel">취소</button></td></tr>
+            <tr class="waiting"><td>37</td><td>02.22</td><td>최수빈</td><td>1:1 PT (이수진)</td><td>이수진</td><td>02.24 (월) 14:00</td><td><span class="badge-wait">승인대기</span></td><td><button class="btn-xs btn-approve">승인</button> <button class="btn-xs btn-cancel">취소</button></td></tr>
+            <tr><td>36</td><td>02.21</td><td>이미영</td><td>그룹 에어로빅</td><td>이수진</td><td>02.23 (일) 11:00</td><td><span class="badge-done">승인완료</span></td><td>-</td></tr>
+            <tr><td>35</td><td>02.21</td><td>박준혁</td><td>웨이트 트레이닝 기초</td><td>김민준</td><td>02.24 (월) 18:00</td><td><span class="badge-done">승인완료</span></td><td>-</td></tr>
+            <tr class="waiting"><td>34</td><td>02.20</td><td>홍길동</td><td>재활 운동 프로그램</td><td>박지훈</td><td>02.26 (수) 10:00</td><td><span class="badge-wait">승인대기</span></td><td><button class="btn-xs btn-approve">승인</button> <button class="btn-xs btn-cancel">취소</button></td></tr>
+            <tr><td>33</td><td>02.19</td><td>정태윤</td><td>크로스핏 HIIT</td><td>최유나</td><td>02.22 (토) 09:00</td><td><span class="badge-cancel">취소</span></td><td>-</td></tr>
+            <tr><td>32</td><td>02.18</td><td>강지원</td><td>요가 & 스트레칭</td><td>한미래</td><td>02.20 (목) 19:00</td><td><span class="badge-done">승인완료</span></td><td>-</td></tr>
+            <tr><td>31</td><td>02.17</td><td>윤서연</td><td>다이어트 집중 프로그램</td><td>이수진</td><td>02.19 (화) 13:00</td><td><span class="badge-done">승인완료</span></td><td>-</td></tr>
+            <tr class="waiting"><td>30</td><td>02.17</td><td>임도현</td><td>파워리프팅 입문</td><td>정성호</td><td>03.03 (월) 19:00</td><td><span class="badge-wait">승인대기</span></td><td><button class="btn-xs btn-approve">승인</button> <button class="btn-xs btn-cancel">취소</button></td></tr>
+            <tr><td>29</td><td>02.16</td><td>한소희</td><td>1:1 퍼스널 트레이닝</td><td>김민준</td><td>02.18 (화) 16:00</td><td><span class="badge-done">승인완료</span></td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

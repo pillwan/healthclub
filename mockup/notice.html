@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>공지사항 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .notice-layout { display:grid; grid-template-columns:220px 1fr; gap:28px; align-items:start; }
+    .category-sidebar { background:var(--white); border-radius:16px; padding:20px; box-shadow:var(--shadow); position:sticky; top:90px; }
+    .category-sidebar h3 { font-size:0.9rem; font-weight:700; color:var(--dark); margin-bottom:16px; }
+    .cat-item { display:flex; justify-content:space-between; align-items:center; padding:10px 12px; border-radius:8px; font-size:0.88rem; cursor:pointer; transition:var(--transition); color:var(--gray-dark); margin-bottom:4px; }
+    .cat-item:hover,.cat-item.active { background:rgba(232,64,28,0.1); color:var(--primary); font-weight:600; }
+    .cat-count { font-size:0.78rem; background:var(--gray-light); color:var(--gray-dark); padding:2px 8px; border-radius:50px; }
+    .cat-item.active .cat-count { background:rgba(232,64,28,0.15); color:var(--primary); }
+    .notice-board { background:var(--white); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; }
+    .board-header { padding:20px 24px; border-bottom:1px solid #f0f0f0; display:flex; justify-content:space-between; align-items:center; }
+    .board-header h3 { font-size:1rem; font-weight:700; color:var(--dark); }
+    .board-search { display:flex; gap:8px; }
+    .board-search input { padding:8px 14px; border:1.5px solid var(--gray); border-radius:8px; font-size:0.85rem; outline:none; width:200px; }
+    .board-search button { padding:8px 16px; background:var(--dark); color:var(--white); border:none; border-radius:8px; cursor:pointer; font-size:0.85rem; }
+    .notice-row { display:grid; grid-template-columns:60px 90px 1fr 100px 70px; align-items:center; padding:14px 24px; border-bottom:1px solid #f8f8f8; transition:var(--transition); cursor:pointer; font-size:0.88rem; }
+    .notice-row:hover { background:#fafafa; }
+    .notice-row.pinned { background:#fffaf9; }
+    .notice-row.pinned:hover { background:#fff5f3; }
+    .notice-row .no { color:var(--gray-dark); text-align:center; }
+    .notice-row .title { color:var(--dark); font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .notice-row .title:hover { color:var(--primary); }
+    .notice-row .date { color:var(--gray-dark); text-align:center; }
+    .notice-row .views { color:var(--gray-dark); text-align:center; }
+    .badge-notice { background:#fff3f0; color:var(--primary); padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+    .badge-info { background:#e8f5e9; color:#2e7d32; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+    .badge-event { background:#fff3cd; color:#856404; padding:2px 8px; border-radius:4px; font-size:0.75rem; font-weight:700; }
+    .thead-row { display:grid; grid-template-columns:60px 90px 1fr 100px 70px; padding:12px 24px; background:var(--gray-light); font-size:0.82rem; font-weight:700; color:var(--gray-dark); border-bottom:2px solid #e0e0e0; }
+    .pagination { display:flex; gap:4px; justify-content:center; padding:20px; }
+    .page-btn { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1.5px solid var(--gray); background:var(--white); font-size:0.88rem; cursor:pointer; color:var(--gray-dark); }
+    .page-btn.active { background:var(--primary); border-color:var(--primary); color:var(--white); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html" class="active">공지사항</a></li>
+        <li><a href="about.html">회사소개</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html" class="nav-btn">회원가입</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>공지사항 · 정보 게시판</h1>
+      <p>헬스클럽의 새로운 소식과 건강 정보를 확인하세요</p>
+      <div class="breadcrumb"><a href="index.html">홈</a><span class="sep">›</span><span class="current">공지사항</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-layout">
+        <!-- 카테고리 사이드바 -->
+        <div class="category-sidebar">
+          <h3>카테고리</h3>
+          <div class="cat-item active">전체 <span class="cat-count">23</span></div>
+          <div class="cat-item">공지사항 <span class="cat-count">8</span></div>
+          <div class="cat-item">건강정보 <span class="cat-count">10</span></div>
+          <div class="cat-item">이벤트 <span class="cat-count">5</span></div>
+        </div>
+
+        <!-- 게시판 -->
+        <div class="notice-board">
+          <div class="board-header">
+            <h3>전체 게시글 (23)</h3>
+            <div class="board-search">
+              <input type="text" placeholder="검색어를 입력하세요" />
+              <button>검색</button>
+            </div>
+          </div>
+          <div class="thead-row">
+            <div>번호</div><div>카테고리</div><div>제목</div><div>작성일</div><div>조회</div>
+          </div>
+          <div class="notice-row pinned"><div class="no">📌</div><div><span class="badge-notice">공지</span></div><div class="title">3월 운영시간 변경 안내</div><div class="date">2026.02.22</div><div class="views">342</div></div>
+          <div class="notice-row pinned"><div class="no">📌</div><div><span class="badge-notice">공지</span></div><div class="title">신규 PT 프로그램 오픈 안내</div><div class="date">2026.02.15</div><div class="views">518</div></div>
+          <div class="notice-row pinned"><div class="no">📌</div><div><span class="badge-notice">공지</span></div><div class="title">시설 정기 점검 안내 (2/25)</div><div class="date">2026.02.10</div><div class="views">287</div></div>
+          <div class="notice-row pinned"><div class="no">📌</div><div><span class="badge-event">이벤트</span></div><div class="title">봄맞이 회원 모집 이벤트 - 첫 달 50% 할인!</div><div class="date">2026.02.05</div><div class="views">623</div></div>
+          <div class="notice-row pinned"><div class="no">📌</div><div><span class="badge-event">이벤트</span></div><div class="title">친구 추천 이벤트 진행중 - 추천인/피추천인 모두 혜택!</div><div class="date">2026.01.28</div><div class="views">445</div></div>
+          <div class="notice-row"><div class="no">18</div><div><span class="badge-info">건강정보</span></div><div class="title">겨울철 근육 보호를 위한 워밍업 완벽 가이드</div><div class="date">2026.02.18</div><div class="views">234</div></div>
+          <div class="notice-row"><div class="no">17</div><div><span class="badge-info">건강정보</span></div><div class="title">단백질 섭취 최적 타이밍 완벽 정리</div><div class="date">2026.02.12</div><div class="views">412</div></div>
+          <div class="notice-row"><div class="no">16</div><div><span class="badge-info">건강정보</span></div><div class="title">체지방 감량을 위한 유산소 운동 시간과 강도</div><div class="date">2026.02.03</div><div class="views">389</div></div>
+          <div class="notice-row"><div class="no">15</div><div><span class="badge-info">건강정보</span></div><div class="title">스쿼트 올바른 자세 완전 정복 - 무릎 부상 예방</div><div class="date">2026.01.25</div><div class="views">521</div></div>
+          <div class="notice-row"><div class="no">14</div><div><span class="badge-info">건강정보</span></div><div class="title">수면과 근육 회복의 관계 - 충분한 수면이 필요한 이유</div><div class="date">2026.01.18</div><div class="views">298</div></div>
+          <div class="notice-row"><div class="no">13</div><div><span class="badge-notice">공지</span></div><div class="title">설 연휴 운영시간 안내 (1/28~1/30)</div><div class="date">2026.01.20</div><div class="views">476</div></div>
+          <div class="notice-row"><div class="no">12</div><div><span class="badge-info">건강정보</span></div><div class="title">데드리프트 기본 자세와 흔한 실수 5가지</div><div class="date">2026.01.10</div><div class="views">344</div></div>
+          <div class="notice-row"><div class="no">11</div><div><span class="badge-info">건강정보</span></div><div class="title">운동 전후 스트레칭이 중요한 이유</div><div class="date">2026.01.05</div><div class="views">267</div></div>
+          <div class="pagination">
+            <button class="page-btn">«</button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">»</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">POWER<span>GYM</span></div><p>최고의 시설과 전문 트레이너로<br/>여러분의 건강한 삶을 응원합니다.</p></div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul><li><a href="facility.html">시설 소개</a></li><li><a href="trainers.html">트레이너</a></li><li><a href="programs.html">프로그램</a></li><li><a href="pricing.html">요금표</a></li></ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="join.html">회원가입</a></li><li><a href="login.html">로그인</a></li><li><a href="about.html">오시는 길</a></li></ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul><li>📞 02-1234-5678</li><li>✉️ info@powergym.kr</li><li>🕐 평일 06:00~23:00</li><li>🕐 주말 08:00~20:00</li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 POWERGYM. All rights reserved.</span><span>서울특별시 강남구 테헤란로 123</span></div>
+    </div>
+  </footer>
+</body>
+</html>

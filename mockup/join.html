@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원가입 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); min-height:100vh; }
+    .join-wrap { display:flex; align-items:flex-start; justify-content:center; padding:100px 20px 60px; }
+    .join-card { background:var(--white); border-radius:20px; padding:48px; width:100%; max-width:560px; box-shadow:0 24px 60px rgba(0,0,0,0.3); }
+    .join-logo { text-align:center; margin-bottom:8px; font-size:1.5rem; font-weight:900; }
+    .join-logo span { color:var(--primary); }
+    .join-title { text-align:center; font-size:1.2rem; font-weight:700; color:var(--dark); margin-bottom:6px; }
+    .join-sub { text-align:center; font-size:0.88rem; color:var(--gray-dark); margin-bottom:32px; }
+    .section-label { font-size:0.88rem; font-weight:700; color:var(--dark); padding:10px 0 14px; border-bottom:2px solid var(--primary); margin-bottom:20px; }
+    .optional-label { color:var(--gray-dark); font-weight:500; font-size:0.82rem; margin-left:6px; }
+    .radio-group { display:flex; gap:20px; }
+    .radio-group label { display:flex; align-items:center; gap:6px; font-size:0.9rem; cursor:pointer; }
+    .agree-item { display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid #f5f5f5; font-size:0.88rem; }
+    .agree-item:last-child { border-bottom:none; }
+    .agree-required { color:var(--primary); font-weight:700; font-size:0.78rem; margin-left:4px; }
+    .agree-optional { color:var(--gray-dark); font-weight:600; font-size:0.78rem; margin-left:4px; }
+    .link-row { text-align:center; font-size:0.85rem; color:var(--gray-dark); margin-top:16px; }
+    .link-row a { color:var(--primary); font-weight:600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="about.html">회사소개</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html" class="nav-btn active">회원가입</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <div class="join-wrap">
+    <div class="join-card">
+      <div class="join-logo">POWER<span>GYM</span></div>
+      <div class="join-title">회원가입</div>
+      <div class="join-sub">헬스클럽과 함께 건강한 라이프를 시작하세요</div>
+
+      <div class="section-label">필수 입력 사항</div>
+      <div class="form-group">
+        <label class="form-label">이름 <span class="required">*</span></label>
+        <input type="text" class="form-control" placeholder="이름을 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">이메일 <span class="required">*</span></label>
+        <input type="email" class="form-control" placeholder="이메일 주소를 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">비밀번호 <span class="required">*</span></label>
+        <input type="password" class="form-control" placeholder="비밀번호를 입력하세요" />
+        <div class="form-hint">8자 이상, 영문+숫자 조합</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">비밀번호 확인 <span class="required">*</span></label>
+        <input type="password" class="form-control" placeholder="비밀번호를 다시 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">핸드폰 번호 <span class="required">*</span></label>
+        <input type="tel" class="form-control" placeholder="010-0000-0000" />
+      </div>
+
+      <div class="section-label" style="margin-top:28px;">선택 입력 사항 <span class="optional-label">(입력하지 않아도 가입 가능)</span></div>
+      <div class="form-group">
+        <label class="form-label">주소</label>
+        <input type="text" class="form-control" placeholder="주소를 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">생년월일</label>
+        <input type="date" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">성별</label>
+        <div class="radio-group">
+          <label><input type="radio" name="gender" value="M" /> 남성</label>
+          <label><input type="radio" name="gender" value="F" /> 여성</label>
+          <label><input type="radio" name="gender" value="N" checked /> 선택 안 함</label>
+        </div>
+      </div>
+
+      <div class="section-label" style="margin-top:28px;">약관 동의</div>
+      <div>
+        <div class="agree-item"><input type="checkbox" /> <span>[필수]<span class="agree-required">*</span> 이용약관에 동의합니다</span> <a href="#" style="margin-left:auto;font-size:0.8rem;color:var(--gray-dark);">보기</a></div>
+        <div class="agree-item"><input type="checkbox" /> <span>[필수]<span class="agree-required">*</span> 개인정보 처리방침에 동의합니다</span> <a href="#" style="margin-left:auto;font-size:0.8rem;color:var(--gray-dark);">보기</a></div>
+        <div class="agree-item"><input type="checkbox" /> <span>[선택]<span class="agree-optional"> </span> 마케팅 정보 수신에 동의합니다</span></div>
+      </div>
+
+      <a href="mypage.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;margin-top:24px;">가입하기</a>
+      <div class="link-row">이미 회원이신가요? <a href="login.html">로그인하기</a></div>
+    </div>
+  </div>
+</body>
+</html>

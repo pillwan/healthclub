@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>트레이너 소개 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 9px 22px;
+      border-radius: 50px;
+      border: 2px solid var(--gray);
+      background: var(--white);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--gray-dark);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .trainer-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--white);
+      transition: var(--transition);
+    }
+    .trainer-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.15); }
+
+    .trainer-img-wrap {
+      position: relative;
+      overflow: hidden;
+    }
+    .trainer-img-wrap img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+    .trainer-card:hover .trainer-img-wrap img { transform: scale(1.05); }
+
+    .trainer-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 50%, rgba(26,26,46,0.85));
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+    .trainer-spec-tag {
+      background: var(--primary);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 50px;
+    }
+
+    .trainer-body {
+      padding: 22px;
+    }
+    .trainer-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .trainer-title {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .trainer-desc {
+      font-size: 0.87rem;
+      color: var(--gray-dark);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .trainer-meta {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 0.82rem;
+      color: var(--gray-dark);
+    }
+    .trainer-meta span { display: flex; align-items: center; gap: 4px; }
+    .trainer-classes {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .trainer-foot {
+      display: flex;
+      gap: 10px;
+    }
+    .btn-sm {
+      padding: 9px 18px;
+      font-size: 0.84rem;
+      border-radius: 50px;
+    }
+
+    /* CTA 배너 */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+      border-radius: 20px;
+      padding: 60px 48px;
+      text-align: center;
+      color: var(--white);
+      margin-top: 80px;
+    }
+    .cta-banner h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 12px; }
+    .cta-banner p  { color: rgba(255,255,255,0.7); margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="facility.html">시설소개</a></li>
+          <li><a href="trainers.html" class="active">트레이너</a></li>
+          <li><a href="programs.html">프로그램</a></li>
+          <li><a href="pricing.html">요금표</a></li>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="about.html">회사소개</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="join.html" class="nav-btn">회원가입</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 페이지 히어로 -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>트레이너 소개</h1>
+      <p>검증된 자격과 풍부한 경험을 가진 전문 트레이너를 만나보세요</p>
+      <div class="breadcrumb">
+        <a href="index.html">홈</a>
+        <span class="sep">›</span>
+        <span class="current">트레이너 소개</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 트레이너 목록 -->
+  <section class="section">
+    <div class="container">
+
+      <div class="filter-bar">
+        <button class="filter-btn active">전체</button>
+        <button class="filter-btn">근력·체형</button>
+        <button class="filter-btn">다이어트</button>
+        <button class="filter-btn">재활·기능</button>
+        <button class="filter-btn">필라테스</button>
+        <button class="filter-btn">크로스핏</button>
+      </div>
+
+      <div class="grid-3">
+
+        <!-- 트레이너 1 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/1a1a2e/e8401c?text=김민준+트레이너" alt="김민준" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">근력·체형교정</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">김민준</div>
+            <div class="trainer-title">시니어 트레이너 · 경력 12년</div>
+            <p class="trainer-desc">전국 보디빌딩 대회 입상 경력의 근력 전문 트레이너. 체계적인 분석으로 회원 맞춤 프로그램을 설계합니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 5개</span>
+              <span>👥 담당 회원 42명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">벌크업</span>
+              <span class="badge badge-primary">체형교정</span>
+              <span class="badge badge-primary">1:1 PT</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 트레이너 2 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/16213e/e8401c?text=이수진+트레이너" alt="이수진" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">다이어트·필라테스</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">이수진</div>
+            <div class="trainer-title">필라테스·다이어트 전문 · 경력 8년</div>
+            <p class="trainer-desc">과학적 영양 관리와 운동을 결합한 다이어트 전문 트레이너. 지속 가능한 체중 감량을 도와드립니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 4개</span>
+              <span>👥 담당 회원 38명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">다이어트</span>
+              <span class="badge badge-primary">필라테스</span>
+              <span class="badge badge-primary">그룹PT</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 트레이너 3 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/0f3460/e8401c?text=박지훈+트레이너" alt="박지훈" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">재활·기능성운동</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">박지훈</div>
+            <div class="trainer-title">재활 전문 트레이너 · 경력 10년</div>
+            <p class="trainer-desc">스포츠 재활 전문가. 부상 이력이 있거나 통증이 있는 회원을 위한 맞춤형 기능성 운동을 제공합니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 6개</span>
+              <span>👥 담당 회원 30명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">재활운동</span>
+              <span class="badge badge-primary">기능성훈련</span>
+              <span class="badge badge-primary">1:1 PT</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 트레이너 4 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/1a1a2e/888?text=최유나+트레이너" alt="최유나" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">크로스핏·기능체력</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">최유나</div>
+            <div class="trainer-title">크로스핏 전문 · 경력 7년</div>
+            <p class="trainer-desc">크로스핏 공인 지도자. 고강도 인터벌 트레이닝으로 단기간 체력 향상과 체지방 감소를 실현합니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 3개</span>
+              <span>👥 담당 회원 35명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">크로스핏</span>
+              <span class="badge badge-primary">HIIT</span>
+              <span class="badge badge-primary">체력향상</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 트레이너 5 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/16213e/888?text=정성호+트레이너" alt="정성호" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">근력·파워리프팅</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">정성호</div>
+            <div class="trainer-title">파워리프팅 전문 · 경력 9년</div>
+            <p class="trainer-desc">파워리프팅 국가대표 출신. 스쿼트, 데드리프트, 벤치프레스 등 기본 3대 운동의 기술과 근력 강화를 전문으로 합니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 4개</span>
+              <span>👥 담당 회원 28명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">파워리프팅</span>
+              <span class="badge badge-primary">근력강화</span>
+              <span class="badge badge-primary">3대운동</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 트레이너 6 -->
+        <div class="trainer-card">
+          <div class="trainer-img-wrap">
+            <img src="https://placehold.co/400x280/0f3460/888?text=한미래+트레이너" alt="한미래" />
+            <div class="trainer-overlay">
+              <span class="trainer-spec-tag">요가·스트레칭</span>
+            </div>
+          </div>
+          <div class="trainer-body">
+            <div class="trainer-name">한미래</div>
+            <div class="trainer-title">요가·스트레칭 전문 · 경력 6년</div>
+            <p class="trainer-desc">인도 요가 자격증 보유. 유연성 향상, 자세 교정, 스트레스 해소에 특화된 프로그램을 운영합니다.</p>
+            <div class="trainer-meta">
+              <span>🏆 자격증 3개</span>
+              <span>👥 담당 회원 32명</span>
+            </div>
+            <div class="trainer-classes">
+              <span class="badge badge-primary">요가</span>
+              <span class="badge badge-primary">스트레칭</span>
+              <span class="badge badge-primary">명상</span>
+            </div>
+            <div class="trainer-foot">
+              <a href="trainer-detail.html" class="btn btn-primary btn-sm">프로필 보기</a>
+              <a href="trainer-detail.html#apply" class="btn btn-outline btn-sm" style="color:var(--dark);border-color:var(--gray);">트레이닝 신청</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CTA 배너 -->
+      <div class="cta-banner">
+        <h2>나에게 맞는 트레이너를 찾으셨나요?</h2>
+        <p>회원가입 후 원하는 트레이너에게 바로 트레이닝을 신청할 수 있습니다.</p>
+        <a href="join.html" class="btn btn-primary">회원가입 후 신청하기</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">POWER<span>GYM</span></div>
+          <p>최고의 시설과 전문 트레이너로<br />여러분의 건강한 삶을 응원합니다.</p>
+        </div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul>
+          <li><a href="facility.html">시설 소개</a></li>
+          <li><a href="trainers.html">트레이너</a></li>
+          <li><a href="programs.html">프로그램</a></li>
+          <li><a href="pricing.html">요금표</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="about.html">오시는 길</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul>
+          <li>📞 02-1234-5678</li>
+          <li>✉️ info@powergym.kr</li>
+          <li>🕐 평일 06:00~23:00</li>
+          <li>🕐 주말 08:00~20:00</li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 POWERGYM. All rights reserved.</span>
+        <span>서울특별시 강남구 테헤란로 123</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

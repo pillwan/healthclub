@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>게시판 관리 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body{background:var(--gray-light);}
+    aside{width:220px;min-height:100vh;background:var(--dark);position:fixed;top:0;left:0;}
+    .aside-logo{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+    .aside-logo .logo{font-size:1.1rem;}
+    .aside-logo p{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:4px;}
+    .aside-nav{padding:10px;}
+    .aside-nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:4px;transition:all 0.2s;}
+    .aside-nav a:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+    .aside-nav a.active{background:rgba(232,64,28,0.18);color:var(--primary);}
+    .aside-bottom{position:absolute;bottom:20px;left:0;right:0;padding:0 10px;}
+    .aside-bottom a{display:block;padding:10px 14px;color:rgba(255,255,255,0.4);font-size:0.82rem;}
+    .main{margin-left:220px;padding:32px;}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+    .topbar h1{font-size:1.5rem;font-weight:800;color:var(--dark);}
+    .topbar-right{display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--gray-dark);}
+    .topbar-right a{color:var(--primary);}
+    .toolbar{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;align-items:center;}
+    .filter-tab{padding:7px 16px;border-radius:50px;border:1.5px solid var(--gray);background:var(--white);font-size:0.82rem;font-weight:600;cursor:pointer;color:var(--gray-dark);}
+    .filter-tab.active{background:var(--primary);border-color:var(--primary);color:var(--white);}
+    .section-card{background:var(--white);border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+    .badge-notice{background:#fff3f0;color:var(--primary);padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-info{background:#e8f5e9;color:#2e7d32;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-event{background:#fff3cd;color:#856404;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .btn-xs{padding:5px 12px;font-size:0.78rem;border-radius:6px;border:none;cursor:pointer;}
+    .btn-edit{background:#e3f2fd;color:#1565c0;}
+    .btn-del{background:#fce4ec;color:#c62828;}
+    .toggle{display:inline-block;width:36px;height:20px;background:#d1e7dd;border-radius:50px;position:relative;cursor:pointer;}
+    .toggle::after{content:'';position:absolute;width:16px;height:16px;background:white;border-radius:50%;top:2px;right:2px;}
+    .toggle.off{background:#e2e3e5;}
+    .toggle.off::after{left:2px;right:auto;}
+    .pagination{display:flex;gap:4px;justify-content:center;margin-top:20px;}
+    .page-btn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid var(--gray);background:var(--white);font-size:0.88rem;cursor:pointer;color:var(--gray-dark);}
+    .page-btn.active{background:var(--primary);border-color:var(--primary);color:var(--white);}
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-logo"><div class="logo">POWER<span>GYM</span></div><p>관리자 시스템</p></div>
+    <nav class="aside-nav">
+      <a href="dashboard.html">📊 대시보드</a>
+      <a href="members.html">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html">📋 프로그램 관리</a>
+      <a href="reservations.html">📅 예약/신청 관리</a>
+      <a href="payments.html">💳 결제 관리</a>
+      <a href="board.html" class="active">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom"><a href="../index.html">← 홈페이지로</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1>게시판 관리</h1>
+      <div class="topbar-right"><span>관리자: 홍길동</span><a href="../login.html">로그아웃</a></div>
+    </div>
+    <div class="toolbar">
+      <button class="filter-tab active">전체 (23)</button>
+      <button class="filter-tab">공지 (8)</button>
+      <button class="filter-tab">건강정보 (10)</button>
+      <button class="filter-tab">이벤트 (5)</button>
+      <button class="btn btn-primary" style="margin-left:auto;padding:9px 20px;font-size:0.88rem;">+ 게시글 등록</button>
+    </div>
+    <div class="section-card">
+      <div class="table-wrap" style="box-shadow:none;">
+        <table>
+          <thead><tr><th>No</th><th>카테고리</th><th>제목</th><th>작성일</th><th>조회수</th><th>노출</th><th>관리</th></tr></thead>
+          <tbody>
+            <tr><td>23</td><td><span class="badge-notice">공지</span></td><td>3월 운영시간 변경 안내</td><td>2026.02.22</td><td>342</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>22</td><td><span class="badge-info">건강정보</span></td><td>겨울철 근육 보호를 위한 워밍업 가이드</td><td>2026.02.20</td><td>234</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>21</td><td><span class="badge-notice">공지</span></td><td>신규 PT 프로그램 오픈 안내</td><td>2026.02.15</td><td>518</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>20</td><td><span class="badge-info">건강정보</span></td><td>단백질 섭취 최적 타이밍 완벽 정리</td><td>2026.02.12</td><td>412</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>19</td><td><span class="badge-notice">공지</span></td><td>시설 정기 점검 안내 (2/25)</td><td>2026.02.10</td><td>287</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>18</td><td><span class="badge-event">이벤트</span></td><td>봄맞이 회원 모집 이벤트 안내</td><td>2026.02.05</td><td>623</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>17</td><td><span class="badge-info">건강정보</span></td><td>체지방 감량을 위한 유산소 운동 가이드</td><td>2026.02.03</td><td>389</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>16</td><td><span class="badge-event">이벤트</span></td><td>친구 추천 이벤트 진행중</td><td>2026.01.28</td><td>445</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>15</td><td><span class="badge-info">건강정보</span></td><td>스쿼트 올바른 자세 완전 정복</td><td>2026.01.25</td><td>521</td><td><span class="toggle off"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>14</td><td><span class="badge-notice">공지</span></td><td>설 연휴 운영시간 안내</td><td>2026.01.20</td><td>476</td><td><span class="toggle"></span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="page-btn">«</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">»</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
