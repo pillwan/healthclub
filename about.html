@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회사 소개 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .info-table { width:100%; border-collapse:collapse; }
+    .info-table tr { border-bottom:1px solid #f0f0f0; }
+    .info-table th { width:120px; padding:13px 16px; font-size:0.88rem; font-weight:600; color:var(--gray-dark); text-align:left; background:#fafafa; }
+    .info-table td { padding:13px 16px; font-size:0.9rem; color:var(--dark); }
+    .ceo-card { text-align:center; max-width:680px; margin:0 auto; }
+    .ceo-avatar { width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--dark),var(--dark-light)); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:2.5rem; font-weight:700; margin:0 auto 20px; }
+    .ceo-quote { font-size:1rem; color:var(--gray-dark); line-height:1.9; font-style:italic; margin-bottom:20px; position:relative; }
+    .ceo-quote::before { content:'"'; font-size:4rem; color:rgba(232,64,28,0.15); position:absolute; top:-20px; left:-10px; font-family:serif; line-height:1; }
+    .ceo-name { font-size:1rem; font-weight:800; color:var(--dark); }
+    .ceo-title { font-size:0.85rem; color:var(--gray-dark); margin-top:4px; }
+    .staff-card { text-align:center; padding:24px 16px; background:var(--white); border-radius:12px; box-shadow:var(--shadow); }
+    .staff-avatar { width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,var(--dark),var(--dark-light)); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:1.4rem; font-weight:700; margin:0 auto 12px; }
+    .staff-name { font-size:0.95rem; font-weight:700; color:var(--dark); margin-bottom:4px; }
+    .staff-role { font-size:0.82rem; color:var(--primary); font-weight:600; }
+    .map-placeholder { background:var(--gray-light); border-radius:12px; height:300px; display:flex; align-items:center; justify-content:center; color:var(--gray-dark); font-size:0.9rem; }
+    .transport-item { display:flex; align-items:flex-start; gap:12px; padding:14px 0; border-bottom:1px solid #f5f5f5; }
+    .transport-item:last-child { border-bottom:none; }
+    .transport-icon { width:40px; height:40px; border-radius:10px; background:rgba(232,64,28,0.1); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+    .transport-info h4 { font-size:0.9rem; font-weight:700; color:var(--dark); margin-bottom:3px; }
+    .transport-info p { font-size:0.84rem; color:var(--gray-dark); line-height:1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="about.html" class="active">회사소개</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html" class="nav-btn">회원가입</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>회사 소개</h1>
+      <p>건강한 삶을 위한 최고의 파트너, POWERGYM을 소개합니다</p>
+      <div class="breadcrumb"><a href="index.html">홈</a><span class="sep">›</span><span class="current">회사 소개</span></div>
+    </div>
+  </section>
+
+  <!-- 회사 기본 정보 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">회사 <span>소개</span></h2>
+      <p class="section-subtitle">10년의 경험으로 쌓아온 신뢰와 전문성</p>
+      <div class="grid-2" style="gap:48px;align-items:center;">
+        <img src="https://placehold.co/560x380/1a1a2e/e8401c?text=POWERGYM+건물+전경" style="width:100%;border-radius:16px;box-shadow:var(--shadow);" alt="건물 전경" />
+        <div>
+          <table class="info-table">
+            <tr><th>법인명</th><td>주식회사 파워짐</td></tr>
+            <tr><th>설립일</th><td>2014년 3월 15일</td></tr>
+            <tr><th>대표이사</th><td>홍길동</td></tr>
+            <tr><th>사업장 주소</th><td>서울특별시 강남구 테헤란로 123, 파워빌딩 3F</td></tr>
+            <tr><th>전화</th><td>02-1234-5678</td></tr>
+            <tr><th>이메일</th><td>info@powergym.kr</td></tr>
+            <tr><th>영업시간</th><td>평일 06:00~23:00 / 주말 08:00~20:00</td></tr>
+          </table>
+          <div style="margin-top:24px;padding:20px;background:var(--gray-light);border-radius:12px;">
+            <p style="font-size:0.92rem;color:var(--gray-dark);line-height:1.9;">
+              POWERGYM은 2014년 설립 이래 국내 최고 수준의 피트니스 서비스를 제공해 왔습니다.<br/>
+              최신 시설, 전문 트레이너, 체계적인 프로그램으로 10년간 5,000여 명의 회원이 건강한 삶을 시작하는 데 함께했습니다.<br/>
+              앞으로도 여러분의 건강한 라이프스타일을 위한 최고의 파트너가 되겠습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 대표이사 인사말 -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">대표이사 <span>인사말</span></h2>
+      <div class="ceo-card">
+        <div class="ceo-avatar">홍</div>
+        <div class="ceo-quote">
+          안녕하세요, POWERGYM 대표이사 홍길동입니다.<br/>
+          저희 헬스클럽은 단순한 운동 공간을 넘어, 회원 여러분의 건강한 삶을 함께 만들어가는 공간입니다.<br/>
+          최고의 트레이너와 최신 시설로 여러분의 목표 달성을 최선을 다해 돕겠습니다.<br/>
+          언제나 더 나은 서비스로 보답하겠습니다. 감사합니다.
+        </div>
+        <div class="ceo-name">홍길동</div>
+        <div class="ceo-title">주식회사 파워짐 대표이사</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 직원 소개 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">직원 <span>소개</span></h2>
+      <p class="section-subtitle">최고의 팀이 여러분을 맞이합니다</p>
+      <div class="grid-4">
+        <div class="staff-card"><div class="staff-avatar">홍</div><div class="staff-name">홍길동</div><div class="staff-role">대표이사</div></div>
+        <div class="staff-card"><div class="staff-avatar">김</div><div class="staff-name">김철수</div><div class="staff-role">운영팀장</div></div>
+        <div class="staff-card"><div class="staff-avatar">이</div><div class="staff-name">이영희</div><div class="staff-role">트레이닝팀장</div></div>
+        <div class="staff-card"><div class="staff-avatar">박</div><div class="staff-name">박민수</div><div class="staff-role">회원관리팀</div></div>
+        <div class="staff-card"><div class="staff-avatar">최</div><div class="staff-name">최수진</div><div class="staff-role">마케팅팀</div></div>
+        <div class="staff-card"><div class="staff-avatar">정</div><div class="staff-name">정우성</div><div class="staff-role">시설관리팀</div></div>
+        <div class="staff-card"><div class="staff-avatar">강</div><div class="staff-name">강지영</div><div class="staff-role">고객서비스팀</div></div>
+        <div class="staff-card"><div class="staff-avatar">윤</div><div class="staff-name">윤성호</div><div class="staff-role">재무팀</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">오시는 <span>길</span></h2>
+      <p class="section-subtitle">서울특별시 강남구 테헤란로 123, 파워빌딩 3F</p>
+      <div class="grid-2" style="gap:40px;align-items:start;">
+        <div class="map-placeholder">🗺️ 지도 영역<br/><span style="font-size:0.82rem;margin-top:8px;display:block;">(실제 개발 시 카카오맵 또는 네이버맵 연동 예정)</span></div>
+        <div>
+          <div class="transport-item">
+            <div class="transport-icon">🚇</div>
+            <div class="transport-info"><h4>지하철</h4><p>2호선 강남역 3번 출구에서 도보 5분<br/>신분당선 강남역 5번 출구에서 도보 7분</p></div>
+          </div>
+          <div class="transport-item">
+            <div class="transport-icon">🚌</div>
+            <div class="transport-info"><h4>버스</h4><p>테헤란로 정류장 하차 (146, 360, 740번)<br/>강남역 정류장 하차 후 도보 5분</p></div>
+          </div>
+          <div class="transport-item">
+            <div class="transport-icon">🚗</div>
+            <div class="transport-info"><h4>자가용</h4><p>파워빌딩 지하 주차장 이용 가능<br/>회원 2시간 무료 / 이후 10분당 500원</p></div>
+          </div>
+          <div class="transport-item">
+            <div class="transport-icon">📍</div>
+            <div class="transport-info"><h4>주소</h4><p>서울특별시 강남구 테헤란로 123<br/>파워빌딩 3층 (우편번호: 06234)</p></div>
+          </div>
+          <div style="margin-top:20px;padding:16px;background:rgba(232,64,28,0.08);border-radius:10px;">
+            <p style="font-size:0.88rem;color:var(--dark);font-weight:600;">📞 문의: 02-1234-5678</p>
+            <p style="font-size:0.85rem;color:var(--gray-dark);margin-top:4px;">평일 06:00~23:00 / 주말 08:00~20:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">POWER<span>GYM</span></div><p>최고의 시설과 전문 트레이너로<br/>여러분의 건강한 삶을 응원합니다.</p></div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul><li><a href="facility.html">시설 소개</a></li><li><a href="trainers.html">트레이너</a></li><li><a href="programs.html">프로그램</a></li><li><a href="pricing.html">요금표</a></li></ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="join.html">회원가입</a></li><li><a href="login.html">로그인</a></li><li><a href="about.html">오시는 길</a></li></ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul><li>📞 02-1234-5678</li><li>✉️ info@powergym.kr</li><li>🕐 평일 06:00~23:00</li><li>🕐 주말 08:00~20:00</li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 POWERGYM. All rights reserved.</span><span>서울특별시 강남구 테헤란로 123</span></div>
+    </div>
+  </footer>
+</body>
+</html>

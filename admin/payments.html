@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>결제 관리 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body{background:var(--gray-light);}
+    aside{width:220px;min-height:100vh;background:var(--dark);position:fixed;top:0;left:0;}
+    .aside-logo{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+    .aside-logo .logo{font-size:1.1rem;}
+    .aside-logo p{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:4px;}
+    .aside-nav{padding:10px;}
+    .aside-nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:4px;transition:all 0.2s;}
+    .aside-nav a:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+    .aside-nav a.active{background:rgba(232,64,28,0.18);color:var(--primary);}
+    .aside-bottom{position:absolute;bottom:20px;left:0;right:0;padding:0 10px;}
+    .aside-bottom a{display:block;padding:10px 14px;color:rgba(255,255,255,0.4);font-size:0.82rem;}
+    .main{margin-left:220px;padding:32px;}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+    .topbar h1{font-size:1.5rem;font-weight:800;color:var(--dark);}
+    .topbar-right{display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--gray-dark);}
+    .topbar-right a{color:var(--primary);}
+    .stat-card{background:var(--white);border-radius:12px;padding:22px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+    .stat-card .label{font-size:0.82rem;color:var(--gray-dark);margin-bottom:6px;}
+    .stat-card .value{font-size:1.6rem;font-weight:900;color:var(--dark);}
+    .section-card{background:var(--white);border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+    .badge-done{background:#d1e7dd;color:#0a3622;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-unpaid{background:#f8d7da;color:#842029;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-refund{background:#e2e3e5;color:#383d41;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .btn-xs{padding:5px 12px;font-size:0.78rem;border-radius:6px;border:none;cursor:pointer;}
+    .btn-edit{background:#e3f2fd;color:#1565c0;}
+    tr.unpaid{background:#fff5f5;}
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-logo"><div class="logo">POWER<span>GYM</span></div><p>관리자 시스템</p></div>
+    <nav class="aside-nav">
+      <a href="dashboard.html">📊 대시보드</a>
+      <a href="members.html">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html">📋 프로그램 관리</a>
+      <a href="reservations.html">📅 예약/신청 관리</a>
+      <a href="payments.html" class="active">💳 결제 관리</a>
+      <a href="board.html">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom"><a href="../index.html">← 홈페이지로</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1>결제 관리</h1>
+      <div class="topbar-right"><span>관리자: 홍길동</span><a href="../login.html">로그아웃</a></div>
+    </div>
+    <div class="grid-3" style="margin-bottom:24px;gap:16px;">
+      <div class="stat-card"><div class="label">💰 이번달 총 매출</div><div class="value">3,240,000원</div></div>
+      <div class="stat-card"><div class="label">📋 결제 건수</div><div class="value">42건</div></div>
+      <div class="stat-card"><div class="label">⚠️ 미납 건수</div><div class="value" style="color:var(--primary);">3건</div></div>
+    </div>
+    <div class="section-card">
+      <div class="table-wrap" style="box-shadow:none;">
+        <table>
+          <thead><tr><th>No</th><th>결제일</th><th>회원명</th><th>상품명</th><th>결제금액</th><th>결제수단</th><th>상태</th><th>관리</th></tr></thead>
+          <tbody>
+            <tr><td>42</td><td>02.22</td><td>홍길동</td><td>3개월 회원권</td><td>210,000원</td><td>카드</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr><td>41</td><td>02.21</td><td>김영수</td><td>PT 10회권</td><td>700,000원</td><td>카드</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr class="unpaid"><td>40</td><td>02.20</td><td>이미영</td><td>1개월 회원권</td><td>80,000원</td><td>-</td><td><span class="badge-unpaid">미납</span></td><td><button class="btn-xs btn-edit">처리</button></td></tr>
+            <tr><td>39</td><td>02.19</td><td>박준혁</td><td>6개월 회원권</td><td>360,000원</td><td>계좌이체</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr><td>38</td><td>02.18</td><td>최수빈</td><td>PT 20회권</td><td>1,200,000원</td><td>카드</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr class="unpaid"><td>37</td><td>02.17</td><td>정태윤</td><td>3개월 회원권</td><td>210,000원</td><td>-</td><td><span class="badge-unpaid">미납</span></td><td><button class="btn-xs btn-edit">처리</button></td></tr>
+            <tr><td>36</td><td>02.16</td><td>강지원</td><td>1개월 회원권</td><td>80,000원</td><td>카드</td><td><span class="badge-refund">환불</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr><td>35</td><td>02.15</td><td>윤서연</td><td>6개월 회원권</td><td>360,000원</td><td>카드</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+            <tr class="unpaid"><td>34</td><td>02.14</td><td>임도현</td><td>3개월 회원권</td><td>210,000원</td><td>-</td><td><span class="badge-unpaid">미납</span></td><td><button class="btn-xs btn-edit">처리</button></td></tr>
+            <tr><td>33</td><td>02.13</td><td>한소희</td><td>12개월 회원권</td><td>600,000원</td><td>계좌이체</td><td><span class="badge-done">완료</span></td><td><button class="btn-xs btn-edit">상세</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

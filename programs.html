@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로그램 소개 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .program-card { background:var(--white); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); transition:var(--transition); }
+    .program-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(0,0,0,0.15); }
+    .program-img { width:100%; height:200px; object-fit:cover; display:block; }
+    .program-body { padding:22px; }
+    .program-name { font-size:1.05rem; font-weight:800; color:var(--dark); margin-bottom:6px; }
+    .program-desc { font-size:0.86rem; color:var(--gray-dark); line-height:1.7; margin-bottom:14px; }
+    .program-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+    .meta-item { background:var(--gray-light); border-radius:8px; padding:8px 12px; font-size:0.82rem; }
+    .meta-item .meta-label { color:var(--gray-dark); margin-bottom:2px; }
+    .meta-item .meta-value { font-weight:700; color:var(--dark); }
+    .program-price { font-size:1.1rem; font-weight:900; color:var(--primary); margin-bottom:14px; }
+    .filter-bar { display:flex; gap:8px; justify-content:center; margin-bottom:48px; flex-wrap:wrap; }
+    .filter-btn { padding:9px 22px; border-radius:50px; border:2px solid var(--gray); background:var(--white); font-size:0.88rem; font-weight:600; cursor:pointer; transition:var(--transition); color:var(--gray-dark); }
+    .filter-btn.active,.filter-btn:hover { background:var(--primary); border-color:var(--primary); color:var(--white); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html" class="active">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="about.html">회사소개</a></li>
+        <li><a href="login.html">로그인</a></li>
+        <li><a href="join.html" class="nav-btn">회원가입</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>프로그램 소개</h1>
+      <p>목표에 맞는 다양한 프로그램으로 최상의 결과를 만들어 드립니다</p>
+      <div class="breadcrumb"><a href="index.html">홈</a><span class="sep">›</span><span class="current">프로그램 소개</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active">전체</button>
+        <button class="filter-btn">웨이트</button>
+        <button class="filter-btn">유산소</button>
+        <button class="filter-btn">그룹수업</button>
+        <button class="filter-btn">1:1 PT</button>
+        <button class="filter-btn">재활</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/1a1a2e/e8401c?text=웨이트+트레이닝+기초" class="program-img" alt="웨이트 트레이닝" />
+          <div class="program-body">
+            <div class="program-name">웨이트 트레이닝 기초</div>
+            <p class="program-desc">근력 강화 및 체형 교정을 위한 체계적인 웨이트 트레이닝 입문 과정입니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">김민준</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">60분</div></div>
+              <div class="meta-item"><div class="meta-label">횟수</div><div class="meta-value">주 3회</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">20명</div></div>
+            </div>
+            <div class="program-price">50,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 월</span></div>
+            <a href="join.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">신청하기</a>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/16213e/e8401c?text=다이어트+집중+프로그램" class="program-img" alt="다이어트" />
+          <div class="program-body">
+            <div class="program-name">다이어트 집중 프로그램</div>
+            <p class="program-desc">과학적 영양 관리와 운동을 결합한 체계적인 체중 감량 전문 프로그램입니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">이수진</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">50분</div></div>
+              <div class="meta-item"><div class="meta-label">횟수</div><div class="meta-value">주 4회</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">15명</div></div>
+            </div>
+            <div class="program-price">70,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 월</span></div>
+            <a href="join.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">신청하기</a>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/0f3460/e8401c?text=1:1+퍼스널+트레이닝" class="program-img" alt="PT" />
+          <div class="program-body">
+            <div class="program-name">1:1 퍼스널 트레이닝</div>
+            <p class="program-desc">트레이너와 1:1 맞춤 프로그램으로 목표를 최단 기간에 달성할 수 있습니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">선택 가능</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">60분</div></div>
+              <div class="meta-item"><div class="meta-label">예약</div><div class="meta-value">예약제</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">1명</div></div>
+            </div>
+            <div class="program-price">80,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 회</span></div>
+            <a href="trainers.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">트레이너 선택하기</a>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/1a1a2e/888?text=그룹+에어로빅" class="program-img" alt="에어로빅" />
+          <div class="program-body">
+            <div class="program-name">그룹 에어로빅</div>
+            <p class="program-desc">신나는 음악과 함께하는 그룹 유산소 운동으로 체지방 감소와 심폐기능을 강화합니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">이수진</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">50분</div></div>
+              <div class="meta-item"><div class="meta-label">횟수</div><div class="meta-value">주 5회</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">30명</div></div>
+            </div>
+            <div class="program-price">40,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 월</span></div>
+            <a href="join.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">신청하기</a>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/16213e/888?text=재활+운동+프로그램" class="program-img" alt="재활" />
+          <div class="program-body">
+            <div class="program-name">재활 운동 프로그램</div>
+            <p class="program-desc">부상 이력이 있거나 통증이 있는 분을 위한 전문 재활 트레이닝 프로그램입니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">박지훈</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">70분</div></div>
+              <div class="meta-item"><div class="meta-label">횟수</div><div class="meta-value">주 2회</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">10명</div></div>
+            </div>
+            <div class="program-price">60,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 월</span></div>
+            <a href="join.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">신청하기</a>
+          </div>
+        </div>
+
+        <div class="program-card">
+          <img src="https://placehold.co/400x200/0f3460/888?text=크로스핏+HIIT" class="program-img" alt="크로스핏" />
+          <div class="program-body">
+            <div class="program-name">크로스핏 HIIT</div>
+            <p class="program-desc">고강도 인터벌 트레이닝으로 단기간 체력 향상과 체지방 감소를 동시에 달성합니다.</p>
+            <div class="program-meta">
+              <div class="meta-item"><div class="meta-label">담당 트레이너</div><div class="meta-value">최유나</div></div>
+              <div class="meta-item"><div class="meta-label">수업 시간</div><div class="meta-value">45분</div></div>
+              <div class="meta-item"><div class="meta-label">횟수</div><div class="meta-value">주 3회</div></div>
+              <div class="meta-item"><div class="meta-label">정원</div><div class="meta-value">20명</div></div>
+            </div>
+            <div class="program-price">55,000원 <span style="font-size:0.85rem;font-weight:500;color:var(--gray-dark);">/ 월</span></div>
+            <a href="join.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;padding:11px;">신청하기</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">POWER<span>GYM</span></div><p>최고의 시설과 전문 트레이너로<br/>여러분의 건강한 삶을 응원합니다.</p></div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul><li><a href="facility.html">시설 소개</a></li><li><a href="trainers.html">트레이너</a></li><li><a href="programs.html">프로그램</a></li><li><a href="pricing.html">요금표</a></li></ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="join.html">회원가입</a></li><li><a href="login.html">로그인</a></li><li><a href="about.html">오시는 길</a></li></ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul><li>📞 02-1234-5678</li><li>✉️ info@powergym.kr</li><li>🕐 평일 06:00~23:00</li><li>🕐 주말 08:00~20:00</li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 POWERGYM. All rights reserved.</span><span>서울특별시 강남구 테헤란로 123</span></div>
+    </div>
+  </footer>
+</body>
+</html>

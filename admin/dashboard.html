@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>대시보드 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body { background: var(--gray-light); }
+    .admin-wrap { display: flex; min-height: 100vh; }
+    aside { width:220px; min-height:100vh; background:var(--dark); position:fixed; top:0; left:0; }
+    .aside-logo { padding:20px; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .aside-logo .logo { font-size:1.1rem; }
+    .aside-logo p { font-size:0.75rem; color:rgba(255,255,255,0.45); margin-top:4px; }
+    .aside-nav { padding:10px; }
+    .aside-nav a { display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:8px; color:rgba(255,255,255,0.65); font-size:0.88rem; margin-bottom:4px; transition:all 0.2s; }
+    .aside-nav a:hover { background:rgba(255,255,255,0.06); color:var(--white); }
+    .aside-nav a.active { background:rgba(232,64,28,0.18); color:var(--primary); }
+    .aside-bottom { position:absolute; bottom:20px; left:0; right:0; padding:0 10px; }
+    .aside-bottom a { display:block; padding:10px 14px; color:rgba(255,255,255,0.4); font-size:0.82rem; }
+    .main { margin-left:220px; padding:32px; flex:1; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .topbar h1 { font-size:1.5rem; font-weight:800; color:var(--dark); }
+    .topbar-right { display:flex; align-items:center; gap:12px; font-size:0.88rem; color:var(--gray-dark); }
+    .topbar-right a { color:var(--primary); }
+    .stat-card { background:var(--white); border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+    .stat-card .label { font-size:0.82rem; color:var(--gray-dark); margin-bottom:8px; }
+    .stat-card .value { font-size:2rem; font-weight:900; color:var(--dark); line-height:1; }
+    .stat-card .sub { font-size:0.8rem; color:#4caf50; margin-top:6px; }
+    .stat-card .icon { font-size:2rem; margin-bottom:12px; }
+    .section-card { background:var(--white); border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+    .section-card h3 { font-size:1rem; font-weight:700; color:var(--dark); margin-bottom:16px; }
+    .badge-wait { background:#fff3cd; color:#856404; padding:3px 10px; border-radius:50px; font-size:0.75rem; font-weight:600; }
+    .badge-done { background:#d1e7dd; color:#0a3622; padding:3px 10px; border-radius:50px; font-size:0.75rem; font-weight:600; }
+    .badge-cancel { background:#f8d7da; color:#842029; padding:3px 10px; border-radius:50px; font-size:0.75rem; font-weight:600; }
+  </style>
+</head>
+<body>
+<div class="admin-wrap">
+  <aside>
+    <div class="aside-logo">
+      <div class="logo">POWER<span>GYM</span></div>
+      <p>관리자 시스템</p>
+    </div>
+    <nav class="aside-nav">
+      <a href="dashboard.html" class="active">📊 대시보드</a>
+      <a href="members.html">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html">📋 프로그램 관리</a>
+      <a href="reservations.html">📅 예약/신청 관리</a>
+      <a href="payments.html">💳 결제 관리</a>
+      <a href="board.html">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom">
+      <a href="../index.html">← 홈페이지로</a>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>대시보드</h1>
+      <div class="topbar-right">
+        <span>관리자: 홍길동</span>
+        <a href="../login.html">로그아웃</a>
+      </div>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="grid-4" style="margin-bottom:28px;">
+      <div class="stat-card">
+        <div class="icon">👥</div>
+        <div class="label">전체 회원</div>
+        <div class="value">487</div>
+        <div class="sub">▲ 이번달 +23명</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">🏋️</div>
+        <div class="label">소속 트레이너</div>
+        <div class="value">6</div>
+        <div class="sub">활동중 6명</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">📅</div>
+        <div class="label">이번달 신청</div>
+        <div class="value">38</div>
+        <div class="sub">승인대기 5건</div>
+      </div>
+      <div class="stat-card">
+        <div class="icon">💰</div>
+        <div class="label">이번달 매출</div>
+        <div class="value" style="font-size:1.5rem;">3,240,000</div>
+        <div class="sub">▲ 전월 대비 +12%</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="gap:24px;">
+      <!-- 최근 신청 내역 -->
+      <div class="section-card">
+        <h3>최근 신청 내역</h3>
+        <div class="table-wrap" style="box-shadow:none;">
+          <table>
+            <thead><tr><th>신청일</th><th>회원명</th><th>프로그램</th><th>상태</th></tr></thead>
+            <tbody>
+              <tr><td>02.22</td><td>김영수</td><td>1:1 PT (김민준)</td><td><span class="badge-wait">승인대기</span></td></tr>
+              <tr><td>02.21</td><td>이미영</td><td>그룹 에어로빅</td><td><span class="badge-done">승인완료</span></td></tr>
+              <tr><td>02.21</td><td>박준혁</td><td>웨이트 기초</td><td><span class="badge-done">승인완료</span></td></tr>
+              <tr><td>02.20</td><td>최수빈</td><td>1:1 PT (이수진)</td><td><span class="badge-wait">승인대기</span></td></tr>
+              <tr><td>02.19</td><td>정태윤</td><td>크로스핏 HIIT</td><td><span class="badge-cancel">취소</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="text-align:right;margin-top:12px;"><a href="reservations.html" style="font-size:0.85rem;color:var(--primary);">전체 보기 →</a></div>
+      </div>
+
+      <!-- 최근 공지사항 -->
+      <div class="section-card">
+        <h3>최근 게시글</h3>
+        <ul style="list-style:none;">
+          <li style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:0.88rem;"><span style="background:#fff3f0;color:var(--primary);padding:2px 8px;border-radius:4px;font-size:0.75rem;margin-right:8px;">공지</span>3월 운영시간 변경 안내 <span style="color:var(--gray-dark);float:right;">02.22</span></li>
+          <li style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:0.88rem;"><span style="background:#e8f5e9;color:#2e7d32;padding:2px 8px;border-radius:4px;font-size:0.75rem;margin-right:8px;">정보</span>겨울철 근육 보호 워밍업 가이드 <span style="color:var(--gray-dark);float:right;">02.20</span></li>
+          <li style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:0.88rem;"><span style="background:#fff3cd;color:#856404;padding:2px 8px;border-radius:4px;font-size:0.75rem;margin-right:8px;">이벤트</span>봄맞이 회원 모집 이벤트 <span style="color:var(--gray-dark);float:right;">02.15</span></li>
+          <li style="padding:10px 0;border-bottom:1px solid #f5f5f5;font-size:0.88rem;"><span style="background:#e8f5e9;color:#2e7d32;padding:2px 8px;border-radius:4px;font-size:0.75rem;margin-right:8px;">정보</span>단백질 섭취 최적 타이밍 정리 <span style="color:var(--gray-dark);float:right;">02.12</span></li>
+          <li style="padding:10px 0;font-size:0.88rem;"><span style="background:#fff3f0;color:var(--primary);padding:2px 8px;border-radius:4px;font-size:0.75rem;margin-right:8px;">공지</span>신규 PT 프로그램 오픈 안내 <span style="color:var(--gray-dark);float:right;">02.10</span></li>
+        </ul>
+        <div style="text-align:right;margin-top:12px;"><a href="board.html" style="font-size:0.85rem;color:var(--primary);">전체 보기 →</a></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

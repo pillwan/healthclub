@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>트레이너 상세 - 김민준 | POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* 트레이너 프로필 상단 */
+    .profile-hero {
+      padding: 100px 0 60px;
+      background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%);
+    }
+    .profile-wrap {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .profile-img-wrap {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .profile-img-wrap img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+    }
+    .profile-info { color: var(--white); }
+    .profile-spec {
+      display: inline-block;
+      background: rgba(232,64,28,0.2);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+    .profile-name {
+      font-size: 2.4rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .profile-title {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 24px;
+    }
+    .profile-stats {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 28px;
+      padding: 20px 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .profile-stat h4 {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .profile-stat p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+      margin-top: 4px;
+    }
+    .profile-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+    .profile-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    /* 상세 섹션 */
+    .detail-tabs {
+      display: flex;
+      border-bottom: 2px solid #f0f0f0;
+      margin-bottom: 40px;
+      gap: 4px;
+    }
+    .detail-tab {
+      padding: 14px 28px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--gray-dark);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+      transition: var(--transition);
+    }
+    .detail-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* 경력 타임라인 */
+    .timeline { position: relative; padding-left: 32px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(var(--primary), var(--gray));
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 32px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -28px; top: 6px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 3px rgba(232,64,28,0.2);
+    }
+    .timeline-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .timeline-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+    .timeline-desc {
+      font-size: 0.87rem;
+      color: var(--gray-dark);
+      line-height: 1.6;
+    }
+
+    /* 자격증 */
+    .cert-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      background: var(--gray-light);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+    }
+    .cert-icon {
+      width: 44px; height: 44px;
+      background: var(--primary);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .cert-info h4 { font-size: 0.9rem; font-weight: 700; color: var(--dark); }
+    .cert-info p  { font-size: 0.8rem; color: var(--gray-dark); margin-top: 2px; }
+
+    /* 개설 클래스 */
+    .class-card {
+      border: 1.5px solid #f0f0f0;
+      border-radius: 12px;
+      padding: 22px;
+      transition: var(--transition);
+    }
+    .class-card:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+    .class-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .class-name { font-size: 1rem; font-weight: 700; color: var(--dark); }
+    .class-price { font-size: 1rem; font-weight: 800; color: var(--primary); }
+    .class-desc { font-size: 0.86rem; color: var(--gray-dark); line-height: 1.6; margin-bottom: 14px; }
+    .class-meta { display: flex; gap: 16px; font-size: 0.82rem; color: var(--gray-dark); }
+
+    /* 트레이닝 신청 폼 */
+    .apply-section {
+      background: var(--dark);
+      border-radius: 20px;
+      padding: 48px;
+      color: var(--white);
+    }
+    .apply-section h2 { font-size: 1.6rem; font-weight: 800; margin-bottom: 8px; }
+    .apply-section p  { color: rgba(255,255,255,0.65); margin-bottom: 32px; }
+    .apply-section .form-control { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); color: var(--white); }
+    .apply-section .form-label { color: rgba(255,255,255,0.85); }
+    .apply-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="facility.html">시설소개</a></li>
+          <li><a href="trainers.html" class="active">트레이너</a></li>
+          <li><a href="programs.html">프로그램</a></li>
+          <li><a href="pricing.html">요금표</a></li>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="about.html">회사소개</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="join.html" class="nav-btn">회원가입</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 프로필 히어로 -->
+  <section class="profile-hero">
+    <div class="container">
+      <div style="margin-bottom:16px;">
+        <div class="breadcrumb" style="justify-content:flex-start;">
+          <a href="index.html">홈</a>
+          <span class="sep">›</span>
+          <a href="trainers.html">트레이너</a>
+          <span class="sep">›</span>
+          <span class="current">김민준</span>
+        </div>
+      </div>
+      <div class="profile-wrap">
+        <div class="profile-img-wrap">
+          <img src="https://placehold.co/320x380/1a1a2e/e8401c?text=김민준+트레이너" alt="김민준 트레이너" />
+        </div>
+        <div class="profile-info">
+          <div class="profile-spec">근력 · 체형교정 전문</div>
+          <div class="profile-name">김민준 트레이너</div>
+          <div class="profile-title">시니어 트레이너 · POWERGYM 재직 12년</div>
+          <div class="profile-stats">
+            <div class="profile-stat"><h4>12<span style="font-size:1rem">년</span></h4><p>트레이닝 경력</p></div>
+            <div class="profile-stat"><h4>42<span style="font-size:1rem">명</span></h4><p>현재 담당 회원</p></div>
+            <div class="profile-stat"><h4>5<span style="font-size:1rem">개</span></h4><p>보유 자격증</p></div>
+            <div class="profile-stat"><h4>4.9<span style="font-size:1rem">점</span></h4><p>회원 평점</p></div>
+          </div>
+          <p class="profile-desc">
+            전국 보디빌딩 대회 2회 입상 경력의 근력 전문 트레이너입니다.<br/>
+            체계적인 체성분 분석과 개인 맞춤형 프로그램 설계로 회원의 목표 달성을 최단 기간에 실현합니다.<br/>
+            초보자부터 운동 경력자까지 모든 레벨의 회원을 지도한 경험이 풍부합니다.
+          </p>
+          <div class="profile-btns">
+            <a href="#apply" class="btn btn-primary">트레이닝 신청하기</a>
+            <a href="trainers.html" class="btn btn-outline">← 목록으로</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 상세 정보 -->
+  <section class="section">
+    <div class="container">
+      <div class="detail-tabs">
+        <div class="detail-tab active">경력 · 이력</div>
+        <div class="detail-tab">보유 자격증</div>
+        <div class="detail-tab">개설 클래스</div>
+        <div class="detail-tab">회원 후기</div>
+      </div>
+
+      <div class="grid-2" style="gap:48px;align-items:start;">
+
+        <!-- 경력 타임라인 -->
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:800;color:var(--dark);margin-bottom:28px;">경력 · 학력</h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-year">2014 ~ 현재</div>
+              <div class="timeline-title">POWERGYM 시니어 트레이너</div>
+              <div class="timeline-desc">1:1 퍼스널 트레이닝 및 그룹 프로그램 운영. 월 평균 40명 이상 담당.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2018</div>
+              <div class="timeline-title">전국 보디빌딩 선수권 일반부 입상</div>
+              <div class="timeline-desc">체중 80kg급 3위 입상. 실전 경험을 바탕으로 한 경기 대비 트레이닝 제공.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2013 ~ 2014</div>
+              <div class="timeline-title">강남 피트니스센터 트레이너</div>
+              <div class="timeline-desc">일반 회원 대상 퍼스널 트레이닝 및 그룹 운동 지도.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-year">2013</div>
+              <div class="timeline-title">한국체육대학교 체육학과 졸업</div>
+              <div class="timeline-desc">운동생리학, 스포츠영양학, 트레이닝론 전공.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 자격증 + 개설 클래스 -->
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:800;color:var(--dark);margin-bottom:20px;">보유 자격증</h3>
+          <div class="cert-item"><div class="cert-icon">🏅</div><div class="cert-info"><h4>생활스포츠지도사 2급</h4><p>문화체육관광부 · 2013</p></div></div>
+          <div class="cert-item"><div class="cert-icon">🏅</div><div class="cert-info"><h4>건강운동관리사</h4><p>한국건강운동관리사협회 · 2014</p></div></div>
+          <div class="cert-item"><div class="cert-icon">🏅</div><div class="cert-info"><h4>NASM-CPT (미국 공인 트레이너)</h4><p>NASM · 2016</p></div></div>
+          <div class="cert-item"><div class="cert-icon">🏅</div><div class="cert-info"><h4>스포츠영양사</h4><p>대한스포츠영양학회 · 2017</p></div></div>
+          <div class="cert-item"><div class="cert-icon">🏅</div><div class="cert-info"><h4>재활트레이닝 전문가</h4><p>한국스포츠재활협회 · 2019</p></div></div>
+
+          <h3 style="font-size:1.2rem;font-weight:800;color:var(--dark);margin:32px 0 20px;">개설 클래스</h3>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div class="class-card">
+              <div class="class-header">
+                <div class="class-name">1:1 퍼스널 트레이닝</div>
+                <div class="class-price">80,000원/회</div>
+              </div>
+              <p class="class-desc">체성분 분석 후 맞춤 프로그램 설계. 근력 강화·체형 교정·벌크업 목표에 따라 구성.</p>
+              <div class="class-meta">
+                <span>⏱ 60분</span>
+                <span>👤 1명</span>
+                <span>📅 예약제</span>
+              </div>
+            </div>
+            <div class="class-card">
+              <div class="class-header">
+                <div class="class-name">벌크업 집중 프로그램</div>
+                <div class="class-price">60,000원/회</div>
+              </div>
+              <p class="class-desc">3개월 단위 근육량 증가 집중 프로그램. 식단 가이드 포함.</p>
+              <div class="class-meta">
+                <span>⏱ 90분</span>
+                <span>👤 최대 3명</span>
+                <span>📅 주 3회</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 트레이닝 신청 -->
+  <section class="section bg-light" id="apply">
+    <div class="container">
+      <div class="apply-section">
+        <h2>트레이닝 신청</h2>
+        <p>김민준 트레이너에게 트레이닝을 신청합니다. 로그인 후 신청 가능합니다.</p>
+        <div class="apply-grid">
+          <div class="form-group">
+            <label class="form-label">신청자 이름 <span class="required">*</span></label>
+            <input type="text" class="form-control" placeholder="이름을 입력하세요" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">연락처 <span class="required">*</span></label>
+            <input type="tel" class="form-control" placeholder="010-0000-0000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">희망 클래스 <span class="required">*</span></label>
+            <select class="form-control">
+              <option>1:1 퍼스널 트레이닝</option>
+              <option>벌크업 집중 프로그램</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">희망 일정 <span class="required">*</span></label>
+            <input type="date" class="form-control" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label class="form-label">운동 목표 및 문의사항</label>
+            <textarea class="form-control" rows="3" placeholder="운동 목표, 현재 운동 경력, 부상 이력 등을 알려주세요."></textarea>
+          </div>
+        </div>
+        <button class="btn btn-primary mt-8">신청하기 (로그인 필요)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">POWER<span>GYM</span></div>
+          <p>최고의 시설과 전문 트레이너로<br />여러분의 건강한 삶을 응원합니다.</p>
+        </div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul>
+          <li><a href="facility.html">시설 소개</a></li>
+          <li><a href="trainers.html">트레이너</a></li>
+          <li><a href="programs.html">프로그램</a></li>
+          <li><a href="pricing.html">요금표</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="join.html">회원가입</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="about.html">오시는 길</a></li>
+        </ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul>
+          <li>📞 02-1234-5678</li>
+          <li>✉️ info@powergym.kr</li>
+          <li>🕐 평일 06:00~23:00</li>
+          <li>🕐 주말 08:00~20:00</li>
+        </ul></div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 POWERGYM. All rights reserved.</span>
+        <span>서울특별시 강남구 테헤란로 123</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>로그인 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body { background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 100%); min-height:100vh; display:flex; flex-direction:column; }
+    .login-wrap { flex:1; display:flex; align-items:center; justify-content:center; padding:40px 20px; }
+    .login-card { background:var(--white); border-radius:20px; padding:48px; width:100%; max-width:420px; box-shadow:0 24px 60px rgba(0,0,0,0.3); }
+    .login-logo { text-align:center; margin-bottom:8px; font-size:1.6rem; font-weight:900; }
+    .login-logo span { color:var(--primary); }
+    .login-title { text-align:center; font-size:1.2rem; font-weight:700; color:var(--dark); margin-bottom:32px; }
+    .divider { display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--gray-dark); font-size:0.82rem; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background:var(--gray); }
+    .link-row { text-align:center; font-size:0.85rem; color:var(--gray-dark); margin-top:16px; }
+    .link-row a { color:var(--primary); font-weight:600; }
+    .checkbox-row { display:flex; align-items:center; gap:8px; font-size:0.88rem; color:var(--gray-dark); margin-bottom:20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="about.html">회사소개</a></li>
+        <li><a href="login.html" class="active">로그인</a></li>
+        <li><a href="join.html" class="nav-btn">회원가입</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-logo">POWER<span>GYM</span></div>
+      <div class="login-title">회원 로그인</div>
+
+      <div class="form-group">
+        <label class="form-label">이메일 <span class="required">*</span></label>
+        <input type="email" class="form-control" placeholder="이메일 주소를 입력하세요" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">비밀번호 <span class="required">*</span></label>
+        <input type="password" class="form-control" placeholder="비밀번호를 입력하세요" />
+      </div>
+      <div class="checkbox-row">
+        <input type="checkbox" id="remember" />
+        <label for="remember">로그인 상태 유지</label>
+      </div>
+      <a href="mypage.html" class="btn btn-primary" style="width:100%;text-align:center;display:block;">로그인</a>
+
+      <div class="divider">또는</div>
+      <div style="text-align:center;font-size:0.85rem;color:var(--gray-dark);">
+        <a href="#" style="color:var(--gray-dark);">비밀번호 찾기</a>
+        <span style="margin:0 10px;color:var(--gray);">|</span>
+        <a href="join.html" style="color:var(--primary);font-weight:600;">회원가입</a>
+      </div>
+      <div class="link-row" style="margin-top:24px;padding-top:20px;border-top:1px solid #f0f0f0;">
+        아직 회원이 아니신가요? <a href="join.html">무료로 가입하기</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

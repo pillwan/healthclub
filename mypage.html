@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이페이지 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .mypage-wrap { display:flex; padding-top:90px; min-height:100vh; background:var(--gray-light); }
+    .sidebar { width:260px; flex-shrink:0; }
+    .sidebar-inner { background:var(--white); border-radius:16px; padding:28px; box-shadow:var(--shadow); position:sticky; top:100px; }
+    .profile-area { text-align:center; padding-bottom:24px; border-bottom:1px solid #f0f0f0; margin-bottom:16px; }
+    .profile-avatar { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,var(--dark),var(--dark-light)); display:flex; align-items:center; justify-content:center; color:var(--white); font-size:1.8rem; font-weight:700; margin:0 auto 12px; }
+    .profile-name { font-size:1rem; font-weight:700; color:var(--dark); }
+    .profile-email { font-size:0.82rem; color:var(--gray-dark); margin-top:4px; }
+    .side-menu a { display:block; padding:10px 14px; border-radius:8px; font-size:0.9rem; color:var(--gray-dark); margin-bottom:4px; transition:all 0.2s; }
+    .side-menu a:hover { background:var(--gray-light); color:var(--dark); }
+    .side-menu a.active { background:rgba(232,64,28,0.1); color:var(--primary); font-weight:600; }
+    .logout-btn { display:block; padding:10px 14px; font-size:0.88rem; color:var(--gray-dark); text-align:center; margin-top:16px; border-top:1px solid #f0f0f0; padding-top:16px; }
+    .main-content { flex:1; padding:0 32px 60px; }
+    .content-card { background:var(--white); border-radius:16px; padding:32px; box-shadow:var(--shadow); margin-bottom:24px; }
+    .content-card h2 { font-size:1.2rem; font-weight:800; color:var(--dark); margin-bottom:24px; padding-bottom:16px; border-bottom:2px solid var(--gray-light); }
+    .program-card { border:1.5px solid #f0f0f0; border-radius:12px; padding:20px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+    .program-card:hover { border-color:var(--primary); }
+    .program-info h4 { font-size:0.95rem; font-weight:700; color:var(--dark); margin-bottom:4px; }
+    .program-info p  { font-size:0.82rem; color:var(--gray-dark); }
+    .badge-using { background:#d1e7dd; color:#0a3622; padding:4px 12px; border-radius:50px; font-size:0.78rem; font-weight:600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav><ul>
+        <li><a href="index.html">홈</a></li>
+        <li><a href="facility.html">시설소개</a></li>
+        <li><a href="trainers.html">트레이너</a></li>
+        <li><a href="programs.html">프로그램</a></li>
+        <li><a href="pricing.html">요금표</a></li>
+        <li><a href="notice.html">공지사항</a></li>
+        <li><a href="about.html">회사소개</a></li>
+        <li><a href="mypage.html" class="active">마이페이지</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <div class="mypage-wrap">
+    <div class="container" style="display:flex;gap:28px;width:100%;">
+      <!-- 사이드바 -->
+      <div class="sidebar">
+        <div class="sidebar-inner">
+          <div class="profile-area">
+            <div class="profile-avatar">홍</div>
+            <div class="profile-name">홍길동</div>
+            <div class="profile-email">hong@example.com</div>
+          </div>
+          <nav class="side-menu">
+            <a href="#" class="active">👤 내 정보 관리</a>
+            <a href="#">📋 등록 프로그램</a>
+            <a href="#">🏋️ 담당 트레이너</a>
+            <a href="#">📅 예약 내역</a>
+            <a href="#">💳 결제 내역</a>
+          </nav>
+          <a href="login.html" class="logout-btn">로그아웃</a>
+        </div>
+      </div>
+
+      <!-- 메인 콘텐츠 -->
+      <div class="main-content">
+
+        <!-- 내 정보 관리 -->
+        <div class="content-card">
+          <h2>내 정보 관리</h2>
+          <div class="grid-2" style="gap:20px;">
+            <div class="form-group">
+              <label class="form-label">이름 <span class="required">*</span></label>
+              <input type="text" class="form-control" value="홍길동" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">이메일</label>
+              <input type="email" class="form-control" value="hong@example.com" readonly style="background:#f9f9f9;color:var(--gray-dark);" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">핸드폰 번호</label>
+              <input type="tel" class="form-control" value="010-1234-5678" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">생년월일</label>
+              <input type="date" class="form-control" value="1990-05-15" />
+            </div>
+            <div class="form-group" style="grid-column:span 2;">
+              <label class="form-label">주소</label>
+              <input type="text" class="form-control" value="서울특별시 강남구 테헤란로 123" />
+            </div>
+          </div>
+          <button class="btn btn-primary mt-16">정보 수정하기</button>
+        </div>
+
+        <!-- 비밀번호 변경 -->
+        <div class="content-card">
+          <h2>비밀번호 변경</h2>
+          <div style="max-width:400px;">
+            <div class="form-group">
+              <label class="form-label">현재 비밀번호</label>
+              <input type="password" class="form-control" placeholder="현재 비밀번호" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">새 비밀번호</label>
+              <input type="password" class="form-control" placeholder="새 비밀번호 (8자 이상)" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">새 비밀번호 확인</label>
+              <input type="password" class="form-control" placeholder="새 비밀번호 재입력" />
+            </div>
+            <button class="btn btn-primary">비밀번호 변경</button>
+          </div>
+        </div>
+
+        <!-- 등록 프로그램 (미리보기) -->
+        <div class="content-card">
+          <h2>등록 프로그램</h2>
+          <div class="program-card">
+            <div class="program-info">
+              <h4>웨이트 트레이닝 기초</h4>
+              <p>담당 트레이너: 김민준 · 만료일: 2026.03.31</p>
+            </div>
+            <span class="badge-using">이용중</span>
+          </div>
+          <div class="program-card">
+            <div class="program-info">
+              <h4>1:1 PT 10회권</h4>
+              <p>담당 트레이너: 이수진 · 잔여 횟수: 7회</p>
+            </div>
+            <span class="badge-using">이용중</span>
+          </div>
+        </div>
+
+        <div style="text-align:right;">
+          <a href="#" style="font-size:0.85rem;color:var(--gray-dark);">회원 탈퇴</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="logo">POWER<span>GYM</span></div><p>최고의 시설과 전문 트레이너로<br/>여러분의 건강한 삶을 응원합니다.</p></div>
+        <div class="footer-col"><h4>빠른 메뉴</h4><ul><li><a href="facility.html">시설 소개</a></li><li><a href="trainers.html">트레이너</a></li><li><a href="programs.html">프로그램</a></li><li><a href="pricing.html">요금표</a></li></ul></div>
+        <div class="footer-col"><h4>고객 지원</h4><ul><li><a href="notice.html">공지사항</a></li><li><a href="join.html">회원가입</a></li><li><a href="login.html">로그인</a></li><li><a href="about.html">오시는 길</a></li></ul></div>
+        <div class="footer-col"><h4>연락처</h4><ul><li>📞 02-1234-5678</li><li>✉️ info@powergym.kr</li><li>🕐 평일 06:00~23:00</li><li>🕐 주말 08:00~20:00</li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 POWERGYM. All rights reserved.</span><span>서울특별시 강남구 테헤란로 123</span></div>
+    </div>
+  </footer>
+</body>
+</html>

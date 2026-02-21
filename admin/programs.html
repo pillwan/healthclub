@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>프로그램 관리 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body{background:var(--gray-light);}
+    aside{width:220px;min-height:100vh;background:var(--dark);position:fixed;top:0;left:0;}
+    .aside-logo{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}
+    .aside-logo .logo{font-size:1.1rem;}
+    .aside-logo p{font-size:0.75rem;color:rgba(255,255,255,0.45);margin-top:4px;}
+    .aside-nav{padding:10px;}
+    .aside-nav a{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:8px;color:rgba(255,255,255,0.65);font-size:0.88rem;margin-bottom:4px;transition:all 0.2s;}
+    .aside-nav a:hover{background:rgba(255,255,255,0.06);color:var(--white);}
+    .aside-nav a.active{background:rgba(232,64,28,0.18);color:var(--primary);}
+    .aside-bottom{position:absolute;bottom:20px;left:0;right:0;padding:0 10px;}
+    .aside-bottom a{display:block;padding:10px 14px;color:rgba(255,255,255,0.4);font-size:0.82rem;}
+    .main{margin-left:220px;padding:32px;}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+    .topbar h1{font-size:1.5rem;font-weight:800;color:var(--dark);}
+    .topbar-right{display:flex;align-items:center;gap:12px;font-size:0.88rem;color:var(--gray-dark);}
+    .topbar-right a{color:var(--primary);}
+    .section-card{background:var(--white);border-radius:12px;padding:24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+    .badge-run{background:#d1e7dd;color:#0a3622;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-full{background:#fff3cd;color:#856404;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .badge-prep{background:#e2e3e5;color:#383d41;padding:3px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;}
+    .btn-xs{padding:5px 12px;font-size:0.78rem;border-radius:6px;border:none;cursor:pointer;}
+    .btn-edit{background:#e3f2fd;color:#1565c0;}
+    .btn-del{background:#fce4ec;color:#c62828;}
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-logo"><div class="logo">POWER<span>GYM</span></div><p>관리자 시스템</p></div>
+    <nav class="aside-nav">
+      <a href="dashboard.html">📊 대시보드</a>
+      <a href="members.html">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html" class="active">📋 프로그램 관리</a>
+      <a href="reservations.html">📅 예약/신청 관리</a>
+      <a href="payments.html">💳 결제 관리</a>
+      <a href="board.html">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom"><a href="../index.html">← 홈페이지로</a></div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1>프로그램 관리</h1>
+      <div class="topbar-right"><span>관리자: 홍길동</span><a href="../login.html">로그아웃</a></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-bottom:16px;">
+      <button class="btn btn-primary" style="padding:9px 20px;font-size:0.88rem;">+ 프로그램 등록</button>
+    </div>
+    <div class="section-card">
+      <div class="table-wrap" style="box-shadow:none;">
+        <table>
+          <thead><tr><th>No</th><th>프로그램명</th><th>담당 트레이너</th><th>카테고리</th><th>시간</th><th>수강료</th><th>정원/현재</th><th>상태</th><th>관리</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>웨이트 트레이닝 기초</td><td>김민준</td><td>웨이트</td><td>60분</td><td>50,000원/월</td><td>20명 / 18명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>2</td><td>다이어트 집중 프로그램</td><td>이수진</td><td>다이어트</td><td>50분</td><td>70,000원/월</td><td>15명 / 15명</td><td><span class="badge-full">마감</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>3</td><td>1:1 퍼스널 트레이닝</td><td>김민준</td><td>PT</td><td>60분</td><td>80,000원/회</td><td>- / 42명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>4</td><td>그룹 에어로빅</td><td>이수진</td><td>유산소</td><td>50분</td><td>40,000원/월</td><td>30명 / 24명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>5</td><td>재활 운동 프로그램</td><td>박지훈</td><td>재활</td><td>70분</td><td>60,000원/월</td><td>10명 / 8명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>6</td><td>크로스핏 HIIT</td><td>최유나</td><td>크로스핏</td><td>45분</td><td>55,000원/월</td><td>20명 / 17명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>7</td><td>파워리프팅 입문</td><td>정성호</td><td>웨이트</td><td>75분</td><td>65,000원/월</td><td>12명 / 0명</td><td><span class="badge-prep">준비중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>8</td><td>요가 & 스트레칭</td><td>한미래</td><td>요가</td><td>60분</td><td>45,000원/월</td><td>25명 / 21명</td><td><span class="badge-run">운영중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

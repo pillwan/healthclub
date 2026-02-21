@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회원 관리 - POWERGYM 관리자</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body { background: var(--gray-light); }
+    aside { width:220px; min-height:100vh; background:var(--dark); position:fixed; top:0; left:0; }
+    .aside-logo { padding:20px; border-bottom:1px solid rgba(255,255,255,0.1); }
+    .aside-logo .logo { font-size:1.1rem; }
+    .aside-logo p { font-size:0.75rem; color:rgba(255,255,255,0.45); margin-top:4px; }
+    .aside-nav { padding:10px; }
+    .aside-nav a { display:flex; align-items:center; gap:8px; padding:10px 14px; border-radius:8px; color:rgba(255,255,255,0.65); font-size:0.88rem; margin-bottom:4px; transition:all 0.2s; }
+    .aside-nav a:hover { background:rgba(255,255,255,0.06); color:var(--white); }
+    .aside-nav a.active { background:rgba(232,64,28,0.18); color:var(--primary); }
+    .aside-bottom { position:absolute; bottom:20px; left:0; right:0; padding:0 10px; }
+    .aside-bottom a { display:block; padding:10px 14px; color:rgba(255,255,255,0.4); font-size:0.82rem; }
+    .main { margin-left:220px; padding:32px; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; }
+    .topbar h1 { font-size:1.5rem; font-weight:800; color:var(--dark); }
+    .topbar-right { display:flex; align-items:center; gap:12px; font-size:0.88rem; color:var(--gray-dark); }
+    .topbar-right a { color:var(--primary); }
+    .toolbar { display:flex; gap:12px; align-items:center; margin-bottom:20px; flex-wrap:wrap; }
+    .search-box { display:flex; gap:8px; flex:1; max-width:360px; }
+    .search-box input { flex:1; padding:9px 14px; border:1.5px solid var(--gray); border-radius:8px; font-size:0.88rem; outline:none; }
+    .search-box button { padding:9px 18px; background:var(--dark); color:var(--white); border:none; border-radius:8px; cursor:pointer; font-size:0.88rem; }
+    .filter-tabs { display:flex; gap:6px; }
+    .filter-tab { padding:7px 16px; border-radius:50px; border:1.5px solid var(--gray); background:var(--white); font-size:0.82rem; font-weight:600; cursor:pointer; color:var(--gray-dark); }
+    .filter-tab.active { background:var(--primary); border-color:var(--primary); color:var(--white); }
+    .section-card { background:var(--white); border-radius:12px; padding:24px; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+    .badge-active { background:#d1e7dd; color:#0a3622; padding:3px 10px; border-radius:50px; font-size:0.75rem; font-weight:600; }
+    .badge-expire { background:#f8d7da; color:#842029; padding:3px 10px; border-radius:50px; font-size:0.75rem; font-weight:600; }
+    .btn-xs { padding:5px 12px; font-size:0.78rem; border-radius:6px; border:none; cursor:pointer; }
+    .btn-edit { background:#e3f2fd; color:#1565c0; }
+    .btn-del  { background:#fce4ec; color:#c62828; }
+    .pagination { display:flex; gap:4px; justify-content:center; margin-top:20px; }
+    .page-btn { width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:8px; border:1.5px solid var(--gray); background:var(--white); font-size:0.88rem; cursor:pointer; color:var(--gray-dark); }
+    .page-btn.active { background:var(--primary); border-color:var(--primary); color:var(--white); }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="aside-logo"><div class="logo">POWER<span>GYM</span></div><p>관리자 시스템</p></div>
+    <nav class="aside-nav">
+      <a href="dashboard.html">📊 대시보드</a>
+      <a href="members.html" class="active">👥 회원 관리</a>
+      <a href="trainers.html">🏋️ 트레이너 관리</a>
+      <a href="programs.html">📋 프로그램 관리</a>
+      <a href="reservations.html">📅 예약/신청 관리</a>
+      <a href="payments.html">💳 결제 관리</a>
+      <a href="board.html">📝 게시판 관리</a>
+    </nav>
+    <div class="aside-bottom"><a href="../index.html">← 홈페이지로</a></div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <h1>회원 관리</h1>
+      <div class="topbar-right"><span>관리자: 홍길동</span><a href="../login.html">로그아웃</a></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <input type="text" placeholder="이름 또는 이메일 검색" />
+        <button>검색</button>
+      </div>
+      <div class="filter-tabs">
+        <button class="filter-tab active">전체 (487)</button>
+        <button class="filter-tab">이용중 (392)</button>
+        <button class="filter-tab">만료 (78)</button>
+        <button class="filter-tab">정지 (17)</button>
+      </div>
+      <button class="btn btn-primary" style="margin-left:auto;padding:9px 20px;font-size:0.88rem;">+ 회원 등록</button>
+    </div>
+
+    <div class="section-card">
+      <div class="table-wrap" style="box-shadow:none;">
+        <table>
+          <thead>
+            <tr><th>No</th><th>이름</th><th>이메일</th><th>핸드폰</th><th>가입일</th><th>회원권</th><th>만료일</th><th>상태</th><th>관리</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>487</td><td>홍길동</td><td>hong@example.com</td><td>010-1234-5678</td><td>2026.01.05</td><td>3개월</td><td>2026.04.05</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>486</td><td>김영수</td><td>kim@example.com</td><td>010-2345-6789</td><td>2026.01.10</td><td>6개월</td><td>2026.07.10</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>485</td><td>이미영</td><td>lee@example.com</td><td>010-3456-7890</td><td>2026.01.15</td><td>1개월</td><td>2026.02.15</td><td><span class="badge-expire">만료</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>484</td><td>박준혁</td><td>park@example.com</td><td>010-4567-8901</td><td>2026.01.20</td><td>3개월</td><td>2026.04.20</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>483</td><td>최수빈</td><td>choi@example.com</td><td>010-5678-9012</td><td>2026.01.22</td><td>12개월</td><td>2027.01.22</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>482</td><td>정태윤</td><td>jung@example.com</td><td>010-6789-0123</td><td>2025.12.01</td><td>3개월</td><td>2026.03.01</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>481</td><td>강지원</td><td>kang@example.com</td><td>010-7890-1234</td><td>2025.11.10</td><td>1개월</td><td>2025.12.10</td><td><span class="badge-expire">만료</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>480</td><td>윤서연</td><td>yoon@example.com</td><td>010-8901-2345</td><td>2025.11.15</td><td>6개월</td><td>2026.05.15</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>479</td><td>임도현</td><td>lim@example.com</td><td>010-9012-3456</td><td>2025.10.20</td><td>3개월</td><td>2026.01.20</td><td><span class="badge-expire">만료</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+            <tr><td>478</td><td>한소희</td><td>han@example.com</td><td>010-0123-4567</td><td>2025.10.25</td><td>12개월</td><td>2026.10.25</td><td><span class="badge-active">이용중</span></td><td><button class="btn-xs btn-edit">수정</button> <button class="btn-xs btn-del">삭제</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button class="page-btn">«</button>
+        <button class="page-btn active">1</button>
+        <button class="page-btn">2</button>
+        <button class="page-btn">3</button>
+        <button class="page-btn">4</button>
+        <button class="page-btn">5</button>
+        <button class="page-btn">»</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

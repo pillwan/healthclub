@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시설 소개 - POWERGYM</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .facility-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 2px solid var(--gray);
+      background: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--gray-dark);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--white);
+    }
+
+    .facility-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: var(--white);
+    }
+    .facility-card-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .facility-card-body {
+      padding: 24px;
+    }
+    .facility-card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .facility-card-body p {
+      font-size: 0.88rem;
+      color: var(--gray-dark);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .facility-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* 갤러리 그리드 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 12px;
+    }
+    .gallery-item {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 200px;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.04);
+    }
+
+    /* 운영 시간 */
+    .hours-card {
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 16px;
+      padding: 36px;
+    }
+    .hours-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: var(--primary);
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.9rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-row .day { color: rgba(255,255,255,0.7); }
+    .hours-row .time { font-weight: 600; color: var(--white); }
+    .hours-row .closed { color: var(--primary); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <!-- 헤더 -->
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo">POWER<span>GYM</span></a>
+      <nav>
+        <ul>
+          <li><a href="index.html">홈</a></li>
+          <li><a href="facility.html" class="active">시설소개</a></li>
+          <li><a href="trainers.html">트레이너</a></li>
+          <li><a href="programs.html">프로그램</a></li>
+          <li><a href="pricing.html">요금표</a></li>
+          <li><a href="notice.html">공지사항</a></li>
+          <li><a href="about.html">회사소개</a></li>
+          <li><a href="login.html">로그인</a></li>
+          <li><a href="join.html" class="nav-btn">회원가입</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 페이지 히어로 -->
+  <section class="page-hero">
+    <div class="container">
+      <h1>시설 소개</h1>
+      <p>최신 장비와 쾌적한 환경으로 최고의 운동 경험을 제공합니다</p>
+      <div class="breadcrumb">
+        <a href="index.html">홈</a>
+        <span class="sep">›</span>
+        <span class="current">시설 소개</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 탭 + 시설 카드 -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">보유 <span>시설</span></h2>
+      <p class="section-subtitle">다양한 운동 목적에 맞춘 전문 공간을 갖추고 있습니다</p>
+
+      <div class="facility-tabs">
+        <button class="tab-btn active">전체</button>
+        <button class="tab-btn">웨이트존</button>
+        <button class="tab-btn">유산소존</button>
+        <button class="tab-btn">그룹 스튜디오</button>
+        <button class="tab-btn">편의시설</button>
+      </div>
+
+      <div class="grid-3">
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/1a1a2e/e8401c?text=웨이트+존" class="facility-card-img" alt="웨이트존" />
+          <div class="facility-card-body">
+            <h3>웨이트 트레이닝 존</h3>
+            <p>국내외 최신 머신과 프리웨이트 기구를 보유한 메인 운동 공간. 초보자부터 상급자까지 모든 레벨에 맞는 기구가 갖춰져 있습니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">바벨·덤벨</span>
+              <span class="badge badge-primary">케이블 머신</span>
+              <span class="badge badge-primary">스미스 머신</span>
+            </div>
+          </div>
+        </div>
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/16213e/e8401c?text=유산소+존" class="facility-card-img" alt="유산소존" />
+          <div class="facility-card-body">
+            <h3>유산소 운동 존</h3>
+            <p>러닝머신, 사이클, 일립티컬 등 다양한 유산소 기구를 갖춘 공간. 각 기구마다 개인 화면이 설치되어 즐겁게 운동할 수 있습니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">러닝머신 20대</span>
+              <span class="badge badge-primary">사이클 15대</span>
+              <span class="badge badge-primary">일립티컬</span>
+            </div>
+          </div>
+        </div>
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/0f3460/e8401c?text=그룹+스튜디오" class="facility-card-img" alt="그룹스튜디오" />
+          <div class="facility-card-body">
+            <h3>그룹 스튜디오</h3>
+            <p>에어로빅, 요가, 필라테스 등 그룹 수업을 위한 전용 스튜디오. 방음 처리와 전신 거울로 쾌적한 수업 환경을 제공합니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">50명 수용</span>
+              <span class="badge badge-primary">방음 설계</span>
+              <span class="badge badge-primary">전신 거울</span>
+            </div>
+          </div>
+        </div>
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/1a1a2e/666?text=PT+룸" class="facility-card-img" alt="PT룸" />
+          <div class="facility-card-body">
+            <h3>1:1 PT 전용 룸</h3>
+            <p>개인 트레이닝을 위한 프라이빗 공간. 집중 트레이닝에 필요한 모든 기구를 갖추고 있으며 외부와 분리된 독립 공간입니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">프라이빗</span>
+              <span class="badge badge-primary">독립 공간 5실</span>
+            </div>
+          </div>
+        </div>
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/16213e/666?text=샤워·탈의실" class="facility-card-img" alt="샤워탈의실" />
+          <div class="facility-card-body">
+            <h3>샤워실 · 탈의실</h3>
+            <p>남녀 분리된 쾌적한 샤워실과 탈의실. 개인 락커 보관이 가능하며 드라이어, 세면용품 등 편의용품이 구비되어 있습니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">남녀 분리</span>
+              <span class="badge badge-primary">개인 락커</span>
+              <span class="badge badge-primary">드라이어</span>
+            </div>
+          </div>
+        </div>
+        <div class="facility-card">
+          <img src="https://placehold.co/600x240/0f3460/666?text=휴게·카페" class="facility-card-img" alt="휴게공간" />
+          <div class="facility-card-body">
+            <h3>휴게 공간 · 카페</h3>
+            <p>운동 전후 편안하게 쉴 수 있는 휴게 공간. 단백질 쉐이크, 에너지 음료 등 건강 음료를 합리적인 가격에 제공합니다.</p>
+            <div class="facility-tags">
+              <span class="badge badge-primary">프로틴 쉐이크</span>
+              <span class="badge badge-primary">휴게 소파</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 갤러리 -->
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="section-title">시설 <span>갤러리</span></h2>
+      <p class="section-subtitle">직접 눈으로 확인하세요</p>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="https://placehold.co/800x500/1a1a2e/e8401c?text=메인+헬스장+전경" alt="메인 전경" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x240/16213e/e8401c?text=웨이트+기구" alt="웨이트" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x240/0f3460/e8401c?text=유산소+기구" alt="유산소" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x240/1a1a2e/888?text=그룹+스튜디오" alt="스튜디오" />
+        </div>
+        <div class="gallery-item">
+          <img src="https://placehold.co/400x240/16213e/888?text=PT+전용룸" alt="PT룸" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 운영 시간 + 위치 -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="gap:40px;align-items:start;">
+        <div class="hours-card">
+          <h3>🕐 운영 시간</h3>
+          <div class="hours-row"><span class="day">평일 (월~금)</span><span class="time">06:00 ~ 23:00</span></div>
+          <div class="hours-row"><span class="day">토요일</span><span class="time">08:00 ~ 20:00</span></div>
+          <div class="hours-row"><span class="day">일요일</span><span class="time">09:00 ~ 18:00</span></div>
+          <div class="hours-row"><span class="day">공휴일</span><span class="closed">단축 운영 (공지 확인)</span></div>
+        </div>
+        <div>
+          <h2 class="section-title" style="text-align:left;margin-bottom:20px;">오시는 <span>길</span></h2>
+          <p style="color:var(--gray-dark);margin-bottom:24px;font-size:0.95rem;">📍 서울특별시 강남구 테헤란로 123, 파워빌딩 3F</p>
+          <div style="background:var(--gray-light);border-radius:12px;height:260px;display:flex;align-items:center;justify-content:center;color:var(--gray-dark);font-size:0.9rem;">
+            🗺️ 지도 영역 (실제 개발 시 카카오맵 또는 네이버맵 연동)
+          </div>
+          <p style="margin-top:16px;font-size:0.88rem;color:var(--gray-dark);">
+            🚇 지하철 2호선 강남역 3번 출구 도보 5분<br/>
+            🚌 버스 정류장 테헤란로 앞 하차<br/>
+            🚗 주차 가능 (건물 내 주차장, 2시간 무료)
+          </p>
+          <a href="about.html" class="btn btn-primary mt-24">자세한 오시는 길 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">POWER<span>GYM</span></div>
+          <p>최고의 시설과 전문 트레이너로<br />여러분의 건강한 삶을 응원합니다.</p>
+        </div>
+        <div class="footer-col">
+          <h4>빠른 메뉴</h4>
+          <ul>
+            <li><a href="facility.html">시설 소개</a></li>
+            <li><a href="trainers.html">트레이너</a></li>
+            <li><a href="programs.html">프로그램</a></li>
+            <li><a href="pricing.html">요금표</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>고객 지원</h4>
+          <ul>
+            <li><a href="notice.html">공지사항</a></li>
+            <li><a href="join.html">회원가입</a></li>
+            <li><a href="login.html">로그인</a></li>
+            <li><a href="about.html">오시는 길</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>연락처</h4>
+          <ul>
+            <li>📞 02-1234-5678</li>
+            <li>✉️ info@powergym.kr</li>
+            <li>🕐 평일 06:00~23:00</li>
+            <li>🕐 주말 08:00~20:00</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 POWERGYM. All rights reserved.</span>
+        <span>서울특별시 강남구 테헤란로 123</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
